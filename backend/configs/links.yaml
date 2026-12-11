@@ -1,0 +1,27 @@
+# Space-link presets. All links are SIMULATED (or emulated in Live-Link Twin
+# mode where delay/loss/bandwidth are applied to a real WebSocket path).
+links:
+  - id: link_9k6_leo
+    label: "LEO · 9.6 kbps UHF"
+    rate_kbps: 9.6
+    one_way_delay_ms: 12.0
+    loss_pct: 2.0
+    mtu_b: 256
+    anim_scale: 1.4
+    note: "constrained beacon-grade link"
+  - id: link_100kbps_leo
+    label: "LEO · 100 kbps S-band"
+    rate_kbps: 100.0
+    one_way_delay_ms: 8.0
+    loss_pct: 0.5
+    mtu_b: 512
+    anim_scale: 1.0
+    note: "default demo link"
+  - id: link_geo
+    label: "GEO · 2 Mbps Ka-band"
+    rate_kbps: 2000.0
+    one_way_delay_ms: 120.0
+    loss_pct: 0.1
+    mtu_b: 1500
+    anim_scale: 2.0
+    note: "high latency, high throughput"

@@ -1,0 +1,1798 @@
+{
+  "$defs": {
+    "AttackStartedData": {
+      "additionalProperties": false,
+      "properties": {
+        "by": {
+          "default": "operator",
+          "enum": [
+            "operator",
+            "scenario"
+          ],
+          "title": "By",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "passive",
+            "replay",
+            "tamper",
+            "inject",
+            "dos"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "params": {
+          "additionalProperties": true,
+          "title": "Params",
+          "type": "object"
+        },
+        "type": {
+          "const": "attack_started",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "kind"
+      ],
+      "title": "AttackStartedData",
+      "type": "object"
+    },
+    "AttackStoppedData": {
+      "additionalProperties": false,
+      "properties": {
+        "by": {
+          "default": "operator",
+          "enum": [
+            "operator",
+            "scenario"
+          ],
+          "title": "By",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "passive",
+            "replay",
+            "tamper",
+            "inject",
+            "dos"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "type": {
+          "const": "attack_stopped",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "kind"
+      ],
+      "title": "AttackStoppedData",
+      "type": "object"
+    },
+    "DetectorSignalData": {
+      "additionalProperties": false,
+      "properties": {
+        "offending": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Offending",
+          "type": "array"
+        },
+        "score": {
+          "title": "Score",
+          "type": "number"
+        },
+        "signals": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Signals",
+          "type": "array"
+        },
+        "threshold_compromised": {
+          "title": "Threshold Compromised",
+          "type": "number"
+        },
+        "threshold_suspect": {
+          "title": "Threshold Suspect",
+          "type": "number"
+        },
+        "type": {
+          "const": "detector_signal",
+          "title": "Type",
+          "type": "string"
+        },
+        "window_s": {
+          "title": "Window S",
+          "type": "number"
+        }
+      },
+      "required": [
+        "type",
+        "score",
+        "threshold_suspect",
+        "threshold_compromised",
+        "window_s",
+        "signals",
+        "offending"
+      ],
+      "title": "DetectorSignalData",
+      "type": "object"
+    },
+    "FrameBatchData": {
+      "additionalProperties": false,
+      "properties": {
+        "count": {
+          "title": "Count",
+          "type": "integer"
+        },
+        "frames": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Frames",
+          "type": "array"
+        },
+        "type": {
+          "const": "frame_batch",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "count",
+        "frames"
+      ],
+      "title": "FrameBatchData",
+      "type": "object"
+    },
+    "FrameDroppedData": {
+      "additionalProperties": false,
+      "properties": {
+        "channel": {
+          "enum": [
+            "primary",
+            "backup"
+          ],
+          "title": "Channel",
+          "type": "string"
+        },
+        "counter": {
+          "title": "Counter",
+          "type": "integer"
+        },
+        "dir": {
+          "enum": [
+            "up",
+            "down"
+          ],
+          "title": "Dir",
+          "type": "string"
+        },
+        "frame_id": {
+          "title": "Frame Id",
+          "type": "integer"
+        },
+        "frame_type": {
+          "enum": [
+            "TM",
+            "TC",
+            "HS",
+            "SOS",
+            "HEARTBEAT"
+          ],
+          "title": "Frame Type",
+          "type": "string"
+        },
+        "origin": {
+          "enum": [
+            "legit",
+            "attacker"
+          ],
+          "title": "Origin",
+          "type": "string"
+        },
+        "preview_hex": {
+          "title": "Preview Hex",
+          "type": "string"
+        },
+        "reason": {
+          "enum": [
+            "loss",
+            "congestion",
+            "rate_limit"
+          ],
+          "title": "Reason",
+          "type": "string"
+        },
+        "session_id": {
+          "title": "Session Id",
+          "type": "string"
+        },
+        "size_b": {
+          "title": "Size B",
+          "type": "integer"
+        },
+        "suite": {
+          "title": "Suite",
+          "type": "string"
+        },
+        "truncated": {
+          "title": "Truncated",
+          "type": "boolean"
+        },
+        "type": {
+          "const": "frame_dropped",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "frame_id",
+        "frame_type",
+        "dir",
+        "size_b",
+        "channel",
+        "origin",
+        "session_id",
+        "counter",
+        "suite",
+        "preview_hex",
+        "truncated",
+        "type",
+        "reason"
+      ],
+      "title": "FrameDroppedData",
+      "type": "object"
+    },
+    "FrameRejectedData": {
+      "additionalProperties": false,
+      "properties": {
+        "channel": {
+          "enum": [
+            "primary",
+            "backup"
+          ],
+          "title": "Channel",
+          "type": "string"
+        },
+        "counter": {
+          "title": "Counter",
+          "type": "integer"
+        },
+        "dir": {
+          "enum": [
+            "up",
+            "down"
+          ],
+          "title": "Dir",
+          "type": "string"
+        },
+        "frame_id": {
+          "title": "Frame Id",
+          "type": "integer"
+        },
+        "frame_type": {
+          "enum": [
+            "TM",
+            "TC",
+            "HS",
+            "SOS",
+            "HEARTBEAT"
+          ],
+          "title": "Frame Type",
+          "type": "string"
+        },
+        "origin": {
+          "enum": [
+            "legit",
+            "attacker"
+          ],
+          "title": "Origin",
+          "type": "string"
+        },
+        "preview_hex": {
+          "title": "Preview Hex",
+          "type": "string"
+        },
+        "reason": {
+          "enum": [
+            "replay_reject",
+            "aead_fail",
+            "sig_verify_fail",
+            "unexpected_handshake",
+            "rate_limited",
+            "downgrade",
+            "suite_mismatch"
+          ],
+          "title": "Reason",
+          "type": "string"
+        },
+        "session_id": {
+          "title": "Session Id",
+          "type": "string"
+        },
+        "size_b": {
+          "title": "Size B",
+          "type": "integer"
+        },
+        "suite": {
+          "title": "Suite",
+          "type": "string"
+        },
+        "truncated": {
+          "title": "Truncated",
+          "type": "boolean"
+        },
+        "type": {
+          "const": "frame_rejected",
+          "title": "Type",
+          "type": "string"
+        },
+        "weight": {
+          "title": "Weight",
+          "type": "number"
+        }
+      },
+      "required": [
+        "frame_id",
+        "frame_type",
+        "dir",
+        "size_b",
+        "channel",
+        "origin",
+        "session_id",
+        "counter",
+        "suite",
+        "preview_hex",
+        "truncated",
+        "type",
+        "reason",
+        "weight"
+      ],
+      "title": "FrameRejectedData",
+      "type": "object"
+    },
+    "FrameRxData": {
+      "additionalProperties": false,
+      "properties": {
+        "channel": {
+          "enum": [
+            "primary",
+            "backup"
+          ],
+          "title": "Channel",
+          "type": "string"
+        },
+        "counter": {
+          "title": "Counter",
+          "type": "integer"
+        },
+        "dir": {
+          "enum": [
+            "up",
+            "down"
+          ],
+          "title": "Dir",
+          "type": "string"
+        },
+        "frame_id": {
+          "title": "Frame Id",
+          "type": "integer"
+        },
+        "frame_type": {
+          "enum": [
+            "TM",
+            "TC",
+            "HS",
+            "SOS",
+            "HEARTBEAT"
+          ],
+          "title": "Frame Type",
+          "type": "string"
+        },
+        "latency_ms": {
+          "title": "Latency Ms",
+          "type": "number"
+        },
+        "origin": {
+          "enum": [
+            "legit",
+            "attacker"
+          ],
+          "title": "Origin",
+          "type": "string"
+        },
+        "preview_hex": {
+          "title": "Preview Hex",
+          "type": "string"
+        },
+        "session_id": {
+          "title": "Session Id",
+          "type": "string"
+        },
+        "size_b": {
+          "title": "Size B",
+          "type": "integer"
+        },
+        "suite": {
+          "title": "Suite",
+          "type": "string"
+        },
+        "truncated": {
+          "title": "Truncated",
+          "type": "boolean"
+        },
+        "type": {
+          "const": "frame_rx",
+          "title": "Type",
+          "type": "string"
+        },
+        "verified": {
+          "const": true,
+          "default": true,
+          "title": "Verified",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "frame_id",
+        "frame_type",
+        "dir",
+        "size_b",
+        "channel",
+        "origin",
+        "session_id",
+        "counter",
+        "suite",
+        "preview_hex",
+        "truncated",
+        "type",
+        "latency_ms"
+      ],
+      "title": "FrameRxData",
+      "type": "object"
+    },
+    "FrameTxData": {
+      "additionalProperties": false,
+      "properties": {
+        "channel": {
+          "enum": [
+            "primary",
+            "backup"
+          ],
+          "title": "Channel",
+          "type": "string"
+        },
+        "counter": {
+          "title": "Counter",
+          "type": "integer"
+        },
+        "dir": {
+          "enum": [
+            "up",
+            "down"
+          ],
+          "title": "Dir",
+          "type": "string"
+        },
+        "frame_id": {
+          "title": "Frame Id",
+          "type": "integer"
+        },
+        "frame_type": {
+          "enum": [
+            "TM",
+            "TC",
+            "HS",
+            "SOS",
+            "HEARTBEAT"
+          ],
+          "title": "Frame Type",
+          "type": "string"
+        },
+        "origin": {
+          "enum": [
+            "legit",
+            "attacker"
+          ],
+          "title": "Origin",
+          "type": "string"
+        },
+        "preview_hex": {
+          "title": "Preview Hex",
+          "type": "string"
+        },
+        "session_id": {
+          "title": "Session Id",
+          "type": "string"
+        },
+        "size_b": {
+          "title": "Size B",
+          "type": "integer"
+        },
+        "suite": {
+          "title": "Suite",
+          "type": "string"
+        },
+        "truncated": {
+          "title": "Truncated",
+          "type": "boolean"
+        },
+        "type": {
+          "const": "frame_tx",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "frame_id",
+        "frame_type",
+        "dir",
+        "size_b",
+        "channel",
+        "origin",
+        "session_id",
+        "counter",
+        "suite",
+        "preview_hex",
+        "truncated",
+        "type"
+      ],
+      "title": "FrameTxData",
+      "type": "object"
+    },
+    "FsmTransitionData": {
+      "additionalProperties": false,
+      "properties": {
+        "from_state": {
+          "enum": [
+            "NORMAL",
+            "SUSPECT",
+            "COMPROMISED",
+            "SAFE_MODE",
+            "REKEY"
+          ],
+          "title": "From State",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "score": {
+          "title": "Score",
+          "type": "number"
+        },
+        "to_state": {
+          "enum": [
+            "NORMAL",
+            "SUSPECT",
+            "COMPROMISED",
+            "SAFE_MODE",
+            "REKEY"
+          ],
+          "title": "To State",
+          "type": "string"
+        },
+        "type": {
+          "const": "fsm_transition",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "from_state",
+        "to_state",
+        "reason",
+        "score"
+      ],
+      "title": "FsmTransitionData",
+      "type": "object"
+    },
+    "HandshakeStepData": {
+      "additionalProperties": false,
+      "properties": {
+        "dir": {
+          "enum": [
+            "up",
+            "down"
+          ],
+          "title": "Dir",
+          "type": "string"
+        },
+        "msg": {
+          "enum": [
+            "M1",
+            "M2",
+            "M3"
+          ],
+          "title": "Msg",
+          "type": "string"
+        },
+        "ops": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Ops",
+          "type": "array"
+        },
+        "purpose": {
+          "enum": [
+            "rekey",
+            "suite_switch"
+          ],
+          "title": "Purpose",
+          "type": "string"
+        },
+        "size_b": {
+          "title": "Size B",
+          "type": "integer"
+        },
+        "step": {
+          "title": "Step",
+          "type": "integer"
+        },
+        "transcript_fp": {
+          "title": "Transcript Fp",
+          "type": "string"
+        },
+        "type": {
+          "const": "handshake_step",
+          "title": "Type",
+          "type": "string"
+        },
+        "verified": {
+          "title": "Verified",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "type",
+        "purpose",
+        "step",
+        "msg",
+        "dir",
+        "size_b",
+        "ops",
+        "verified",
+        "transcript_fp"
+      ],
+      "title": "HandshakeStepData",
+      "type": "object"
+    },
+    "HilLinkStatusData": {
+      "additionalProperties": false,
+      "properties": {
+        "agent_id": {
+          "title": "Agent Id",
+          "type": "string"
+        },
+        "bw_kbps": {
+          "title": "Bw Kbps",
+          "type": "number"
+        },
+        "connected": {
+          "title": "Connected",
+          "type": "boolean"
+        },
+        "emulated_delay_ms": {
+          "title": "Emulated Delay Ms",
+          "type": "number"
+        },
+        "frames_relayed": {
+          "title": "Frames Relayed",
+          "type": "integer"
+        },
+        "loss_pct": {
+          "title": "Loss Pct",
+          "type": "number"
+        },
+        "rtt_ms": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rtt Ms"
+        },
+        "type": {
+          "const": "hil_link_status",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "agent_id",
+        "connected",
+        "emulated_delay_ms",
+        "loss_pct",
+        "bw_kbps",
+        "frames_relayed"
+      ],
+      "title": "HilLinkStatusData",
+      "type": "object"
+    },
+    "HndlResultData": {
+      "additionalProperties": false,
+      "properties": {
+        "bytes_captured": {
+          "title": "Bytes Captured",
+          "type": "integer"
+        },
+        "components": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Components",
+          "type": "array"
+        },
+        "frames_captured": {
+          "title": "Frames Captured",
+          "type": "integer"
+        },
+        "frames_decrypted": {
+          "title": "Frames Decrypted",
+          "type": "integer"
+        },
+        "oracle": {
+          "title": "Oracle",
+          "type": "string"
+        },
+        "outcome": {
+          "enum": [
+            "decrypted",
+            "sealed"
+          ],
+          "title": "Outcome",
+          "type": "string"
+        },
+        "plaintext_samples": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Plaintext Samples",
+          "type": "array"
+        },
+        "suite": {
+          "title": "Suite",
+          "type": "string"
+        },
+        "type": {
+          "const": "hndl_result",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "suite",
+        "oracle",
+        "frames_captured",
+        "bytes_captured",
+        "frames_decrypted",
+        "components",
+        "outcome"
+      ],
+      "title": "HndlResultData",
+      "type": "object"
+    },
+    "KeysZeroizedData": {
+      "additionalProperties": false,
+      "properties": {
+        "best_effort": {
+          "default": true,
+          "title": "Best Effort",
+          "type": "boolean"
+        },
+        "items": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Items",
+          "type": "array"
+        },
+        "reason": {
+          "enum": [
+            "suite_switch",
+            "compromise",
+            "operator",
+            "rekey"
+          ],
+          "title": "Reason",
+          "type": "string"
+        },
+        "session_id": {
+          "title": "Session Id",
+          "type": "string"
+        },
+        "type": {
+          "const": "keys_zeroized",
+          "title": "Type",
+          "type": "string"
+        },
+        "verified_zero": {
+          "title": "Verified Zero",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "type",
+        "reason",
+        "session_id",
+        "items",
+        "verified_zero"
+      ],
+      "title": "KeysZeroizedData",
+      "type": "object"
+    },
+    "RecoveryStepData": {
+      "additionalProperties": false,
+      "properties": {
+        "detail": {
+          "additionalProperties": true,
+          "title": "Detail",
+          "type": "object"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "ok": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ok"
+        },
+        "phase": {
+          "enum": [
+            "alert",
+            "isolate",
+            "zeroize",
+            "sos",
+            "ack",
+            "rekey",
+            "resume"
+          ],
+          "title": "Phase",
+          "type": "string"
+        },
+        "step": {
+          "title": "Step",
+          "type": "string"
+        },
+        "type": {
+          "const": "recovery_step",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "phase",
+        "step",
+        "label"
+      ],
+      "title": "RecoveryStepData",
+      "type": "object"
+    },
+    "RecoverySummaryData": {
+      "additionalProperties": false,
+      "properties": {
+        "attack_kind": {
+          "title": "Attack Kind",
+          "type": "string"
+        },
+        "bytes": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Bytes",
+          "type": "object"
+        },
+        "durations_s": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Durations S",
+          "type": "object"
+        },
+        "energy_mj_est": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Energy Mj Est"
+        },
+        "frames_rejected_during": {
+          "title": "Frames Rejected During",
+          "type": "integer"
+        },
+        "provenance": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Provenance",
+          "type": "object"
+        },
+        "sos_attempts": {
+          "title": "Sos Attempts",
+          "type": "integer"
+        },
+        "suite_after": {
+          "title": "Suite After",
+          "type": "string"
+        },
+        "suite_before": {
+          "title": "Suite Before",
+          "type": "string"
+        },
+        "t": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "T",
+          "type": "object"
+        },
+        "type": {
+          "const": "recovery_summary",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "attack_kind",
+        "suite_before",
+        "suite_after",
+        "t",
+        "durations_s",
+        "sos_attempts",
+        "bytes",
+        "frames_rejected_during",
+        "provenance"
+      ],
+      "title": "RecoverySummaryData",
+      "type": "object"
+    },
+    "RekeyCompletedData": {
+      "additionalProperties": false,
+      "properties": {
+        "new_session_id": {
+          "title": "New Session Id",
+          "type": "string"
+        },
+        "suite": {
+          "title": "Suite",
+          "type": "string"
+        },
+        "transcript_fp": {
+          "title": "Transcript Fp",
+          "type": "string"
+        },
+        "type": {
+          "const": "rekey_completed",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "suite",
+        "new_session_id",
+        "transcript_fp"
+      ],
+      "title": "RekeyCompletedData",
+      "type": "object"
+    },
+    "RekeyRequestedData": {
+      "additionalProperties": false,
+      "properties": {
+        "by": {
+          "default": "operator",
+          "enum": [
+            "operator",
+            "scenario"
+          ],
+          "title": "By",
+          "type": "string"
+        },
+        "suite": {
+          "title": "Suite",
+          "type": "string"
+        },
+        "type": {
+          "const": "rekey_requested",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "suite"
+      ],
+      "title": "RekeyRequestedData",
+      "type": "object"
+    },
+    "RunStartedData": {
+      "additionalProperties": false,
+      "properties": {
+        "hil": {
+          "default": false,
+          "title": "Hil",
+          "type": "boolean"
+        },
+        "link": {
+          "title": "Link",
+          "type": "string"
+        },
+        "profile": {
+          "title": "Profile",
+          "type": "string"
+        },
+        "scenario": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scenario"
+        },
+        "seed": {
+          "title": "Seed",
+          "type": "integer"
+        },
+        "speed": {
+          "title": "Speed",
+          "type": "number"
+        },
+        "suite": {
+          "title": "Suite",
+          "type": "string"
+        },
+        "type": {
+          "const": "run_started",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "suite",
+        "profile",
+        "link",
+        "seed",
+        "speed"
+      ],
+      "title": "RunStartedData",
+      "type": "object"
+    },
+    "RunStoppedData": {
+      "additionalProperties": false,
+      "properties": {
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "type": {
+          "const": "run_stopped",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "reason"
+      ],
+      "title": "RunStoppedData",
+      "type": "object"
+    },
+    "ScenarioCompletedData": {
+      "additionalProperties": false,
+      "properties": {
+        "scenario": {
+          "title": "Scenario",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "aborted",
+            "error"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "steps_done": {
+          "title": "Steps Done",
+          "type": "integer"
+        },
+        "type": {
+          "const": "scenario_completed",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "scenario",
+        "status",
+        "steps_done"
+      ],
+      "title": "ScenarioCompletedData",
+      "type": "object"
+    },
+    "ScenarioStepData": {
+      "additionalProperties": false,
+      "properties": {
+        "caption": {
+          "title": "Caption",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "scenario": {
+          "title": "Scenario",
+          "type": "string"
+        },
+        "step_idx": {
+          "title": "Step Idx",
+          "type": "integer"
+        },
+        "total": {
+          "title": "Total",
+          "type": "integer"
+        },
+        "type": {
+          "const": "scenario_step",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "scenario",
+        "step_idx",
+        "total",
+        "label",
+        "caption"
+      ],
+      "title": "ScenarioStepData",
+      "type": "object"
+    },
+    "SosAckedData": {
+      "additionalProperties": false,
+      "properties": {
+        "ack_size_b": {
+          "title": "Ack Size B",
+          "type": "integer"
+        },
+        "attempt": {
+          "title": "Attempt",
+          "type": "integer"
+        },
+        "identity_ok": {
+          "title": "Identity Ok",
+          "type": "boolean"
+        },
+        "replay_ok": {
+          "title": "Replay Ok",
+          "type": "boolean"
+        },
+        "rtt_s": {
+          "title": "Rtt S",
+          "type": "number"
+        },
+        "type": {
+          "const": "sos_acked",
+          "title": "Type",
+          "type": "string"
+        },
+        "verified": {
+          "title": "Verified",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "type",
+        "attempt",
+        "ack_size_b",
+        "rtt_s",
+        "verified",
+        "identity_ok",
+        "replay_ok"
+      ],
+      "title": "SosAckedData",
+      "type": "object"
+    },
+    "SosSentData": {
+      "additionalProperties": false,
+      "properties": {
+        "attempt": {
+          "title": "Attempt",
+          "type": "integer"
+        },
+        "auth": {
+          "title": "Auth",
+          "type": "string"
+        },
+        "backoff_s": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Backoff S"
+        },
+        "channel": {
+          "enum": [
+            "primary",
+            "backup"
+          ],
+          "title": "Channel",
+          "type": "string"
+        },
+        "counter": {
+          "title": "Counter",
+          "type": "integer"
+        },
+        "fragments": {
+          "title": "Fragments",
+          "type": "integer"
+        },
+        "mtu_b": {
+          "title": "Mtu B",
+          "type": "integer"
+        },
+        "size_b": {
+          "title": "Size B",
+          "type": "integer"
+        },
+        "type": {
+          "const": "sos_sent",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "attempt",
+        "size_b",
+        "fragments",
+        "mtu_b",
+        "auth",
+        "counter",
+        "channel"
+      ],
+      "title": "SosSentData",
+      "type": "object"
+    },
+    "StatusSnapshotData": {
+      "additionalProperties": false,
+      "properties": {
+        "attacks": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Attacks",
+          "type": "array"
+        },
+        "channel": {
+          "enum": [
+            "primary",
+            "backup"
+          ],
+          "title": "Channel",
+          "type": "string"
+        },
+        "counters": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Counters",
+          "type": "object"
+        },
+        "detector": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Detector",
+          "type": "object"
+        },
+        "fsm_state": {
+          "enum": [
+            "NORMAL",
+            "SUSPECT",
+            "COMPROMISED",
+            "SAFE_MODE",
+            "REKEY"
+          ],
+          "title": "Fsm State",
+          "type": "string"
+        },
+        "keys": {
+          "enum": [
+            "ACTIVE",
+            "ZEROIZED",
+            "REKEYING",
+            "SWITCHING"
+          ],
+          "title": "Keys",
+          "type": "string"
+        },
+        "link": {
+          "title": "Link",
+          "type": "string"
+        },
+        "profile": {
+          "title": "Profile",
+          "type": "string"
+        },
+        "rekey_margin_pct": {
+          "title": "Rekey Margin Pct",
+          "type": "number"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "seed": {
+          "title": "Seed",
+          "type": "integer"
+        },
+        "session_id": {
+          "title": "Session Id",
+          "type": "string"
+        },
+        "speed": {
+          "title": "Speed",
+          "type": "number"
+        },
+        "state": {
+          "enum": [
+            "idle",
+            "running",
+            "stopping"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "suite": {
+          "title": "Suite",
+          "type": "string"
+        },
+        "type": {
+          "const": "status_snapshot",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "state",
+        "fsm_state",
+        "suite",
+        "profile",
+        "link",
+        "seed",
+        "speed",
+        "session_id",
+        "keys",
+        "channel",
+        "counters",
+        "detector",
+        "attacks",
+        "rekey_margin_pct",
+        "run_id"
+      ],
+      "title": "StatusSnapshotData",
+      "type": "object"
+    },
+    "SuiteSwitchCompletedData": {
+      "additionalProperties": false,
+      "properties": {
+        "from_suite": {
+          "title": "From Suite",
+          "type": "string"
+        },
+        "new_session_id": {
+          "title": "New Session Id",
+          "type": "string"
+        },
+        "old_zeroized": {
+          "title": "Old Zeroized",
+          "type": "boolean"
+        },
+        "to_suite": {
+          "title": "To Suite",
+          "type": "string"
+        },
+        "transcript_fp": {
+          "title": "Transcript Fp",
+          "type": "string"
+        },
+        "type": {
+          "const": "suite_switch_completed",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "from_suite",
+        "to_suite",
+        "new_session_id",
+        "old_zeroized",
+        "transcript_fp"
+      ],
+      "title": "SuiteSwitchCompletedData",
+      "type": "object"
+    },
+    "SuiteSwitchRejectedData": {
+      "additionalProperties": false,
+      "properties": {
+        "from_suite": {
+          "title": "From Suite",
+          "type": "string"
+        },
+        "reason": {
+          "enum": [
+            "fsm_state_not_normal",
+            "not_allowed",
+            "ram_cap",
+            "suite_mismatch",
+            "handshake_failed"
+          ],
+          "title": "Reason",
+          "type": "string"
+        },
+        "to_suite": {
+          "title": "To Suite",
+          "type": "string"
+        },
+        "type": {
+          "const": "suite_switch_rejected",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "from_suite",
+        "to_suite",
+        "reason"
+      ],
+      "title": "SuiteSwitchRejectedData",
+      "type": "object"
+    },
+    "SuiteSwitchRequestedData": {
+      "additionalProperties": false,
+      "properties": {
+        "by": {
+          "default": "operator",
+          "enum": [
+            "operator",
+            "scenario"
+          ],
+          "title": "By",
+          "type": "string"
+        },
+        "from_suite": {
+          "title": "From Suite",
+          "type": "string"
+        },
+        "to_suite": {
+          "title": "To Suite",
+          "type": "string"
+        },
+        "type": {
+          "const": "suite_switch_requested",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "from_suite",
+        "to_suite"
+      ],
+      "title": "SuiteSwitchRequestedData",
+      "type": "object"
+    },
+    "TelemetryReceivedData": {
+      "additionalProperties": false,
+      "properties": {
+        "altitude_km": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Altitude Km"
+        },
+        "battery_pct": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Battery Pct"
+        },
+        "cpu_pct": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cpu Pct"
+        },
+        "lat_deg": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lat Deg"
+        },
+        "lon_deg": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lon Deg"
+        },
+        "mem_kib": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mem Kib"
+        },
+        "provenance": {
+          "default": "simulated",
+          "enum": [
+            "simulated",
+            "measured"
+          ],
+          "title": "Provenance",
+          "type": "string"
+        },
+        "source_label": {
+          "default": "sim",
+          "title": "Source Label",
+          "type": "string"
+        },
+        "temperature_c": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Temperature C"
+        },
+        "type": {
+          "const": "telemetry_received",
+          "title": "Type",
+          "type": "string"
+        },
+        "velocity_kms": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Velocity Kms"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "title": "TelemetryReceivedData",
+      "type": "object"
+    }
+  },
+  "$id": "https://pqsatsec.local/schema/events.schema.json",
+  "discriminator": {
+    "mapping": {
+      "attack_started": "#/$defs/AttackStartedData",
+      "attack_stopped": "#/$defs/AttackStoppedData",
+      "detector_signal": "#/$defs/DetectorSignalData",
+      "frame_batch": "#/$defs/FrameBatchData",
+      "frame_dropped": "#/$defs/FrameDroppedData",
+      "frame_rejected": "#/$defs/FrameRejectedData",
+      "frame_rx": "#/$defs/FrameRxData",
+      "frame_tx": "#/$defs/FrameTxData",
+      "fsm_transition": "#/$defs/FsmTransitionData",
+      "handshake_step": "#/$defs/HandshakeStepData",
+      "hil_link_status": "#/$defs/HilLinkStatusData",
+      "hndl_result": "#/$defs/HndlResultData",
+      "keys_zeroized": "#/$defs/KeysZeroizedData",
+      "recovery_step": "#/$defs/RecoveryStepData",
+      "recovery_summary": "#/$defs/RecoverySummaryData",
+      "rekey_completed": "#/$defs/RekeyCompletedData",
+      "rekey_requested": "#/$defs/RekeyRequestedData",
+      "run_started": "#/$defs/RunStartedData",
+      "run_stopped": "#/$defs/RunStoppedData",
+      "scenario_completed": "#/$defs/ScenarioCompletedData",
+      "scenario_step": "#/$defs/ScenarioStepData",
+      "sos_acked": "#/$defs/SosAckedData",
+      "sos_sent": "#/$defs/SosSentData",
+      "status_snapshot": "#/$defs/StatusSnapshotData",
+      "suite_switch_completed": "#/$defs/SuiteSwitchCompletedData",
+      "suite_switch_rejected": "#/$defs/SuiteSwitchRejectedData",
+      "suite_switch_requested": "#/$defs/SuiteSwitchRequestedData",
+      "telemetry_received": "#/$defs/TelemetryReceivedData"
+    },
+    "propertyName": "type"
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/RunStartedData"
+    },
+    {
+      "$ref": "#/$defs/RunStoppedData"
+    },
+    {
+      "$ref": "#/$defs/StatusSnapshotData"
+    },
+    {
+      "$ref": "#/$defs/FrameTxData"
+    },
+    {
+      "$ref": "#/$defs/FrameRxData"
+    },
+    {
+      "$ref": "#/$defs/FrameRejectedData"
+    },
+    {
+      "$ref": "#/$defs/FrameDroppedData"
+    },
+    {
+      "$ref": "#/$defs/FrameBatchData"
+    },
+    {
+      "$ref": "#/$defs/TelemetryReceivedData"
+    },
+    {
+      "$ref": "#/$defs/FsmTransitionData"
+    },
+    {
+      "$ref": "#/$defs/DetectorSignalData"
+    },
+    {
+      "$ref": "#/$defs/AttackStartedData"
+    },
+    {
+      "$ref": "#/$defs/AttackStoppedData"
+    },
+    {
+      "$ref": "#/$defs/KeysZeroizedData"
+    },
+    {
+      "$ref": "#/$defs/SuiteSwitchRequestedData"
+    },
+    {
+      "$ref": "#/$defs/SuiteSwitchCompletedData"
+    },
+    {
+      "$ref": "#/$defs/SuiteSwitchRejectedData"
+    },
+    {
+      "$ref": "#/$defs/RekeyRequestedData"
+    },
+    {
+      "$ref": "#/$defs/RekeyCompletedData"
+    },
+    {
+      "$ref": "#/$defs/HandshakeStepData"
+    },
+    {
+      "$ref": "#/$defs/RecoveryStepData"
+    },
+    {
+      "$ref": "#/$defs/RecoverySummaryData"
+    },
+    {
+      "$ref": "#/$defs/SosSentData"
+    },
+    {
+      "$ref": "#/$defs/SosAckedData"
+    },
+    {
+      "$ref": "#/$defs/HndlResultData"
+    },
+    {
+      "$ref": "#/$defs/ScenarioStepData"
+    },
+    {
+      "$ref": "#/$defs/ScenarioCompletedData"
+    },
+    {
+      "$ref": "#/$defs/HilLinkStatusData"
+    }
+  ],
+  "title": "PQ-SatSec event data models (discriminated on type)"
+}

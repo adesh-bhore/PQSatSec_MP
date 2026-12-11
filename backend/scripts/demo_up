@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# REAL_DEMO_SPEC_v2 §3: start the headless processes, then open three terminals.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+RUN_ID="${1:-demo}"
+exec python3 -m pqsatsec demo_up --run-id "$RUN_ID"

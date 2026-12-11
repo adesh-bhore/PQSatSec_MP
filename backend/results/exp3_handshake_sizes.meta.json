@@ -1,0 +1,17 @@
+{
+  "figure": "exp3_handshake_sizes",
+  "generated_at": "2026-12-08T15:04:53Z",
+  "versions": {
+    "python": "3.13.18",
+    "cryptography": "51.0.1",
+    "liboqs": "not-installed"
+  },
+  "seed": 42,
+  "cpu": "x86_64",
+  "platform": "Linux-6.1.190+-x86_64-with-glibc2.41",
+  "provenance": {
+    "timing": "measured",
+    "sizes": "spec-constants",
+    "energy": "not_available"
+  }
+}

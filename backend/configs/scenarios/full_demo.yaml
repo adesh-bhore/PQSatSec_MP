@@ -1,0 +1,96 @@
+# full_demo — the 4-5 minute scripted demo (Requirement 41).
+# Fixed seed 42 · profile B · link_100kbps_leo · starts on suite C1.
+name: full_demo
+description: "classical → harvest → Q-Day → live PQ switch → attacks → auto-recovery → evidence"
+seed: 42
+suite: C1
+profile: B
+link: link_100kbps_leo
+steps:
+  - do: caption
+    caption: "A satellite and a ground station talk over a constrained RF link."
+    seconds: 6
+    label: "normal traffic"
+  - do: wait_sim_s
+    seconds: 4
+    label: "normal traffic"
+  - do: attack_start
+    kind: passive
+    label: "passive attack"
+    caption: "Eavesdropper records everything: harvest now, decrypt later."
+  - do: wait_sim_s
+    seconds: 6
+    label: "harvest window"
+  - do: qday
+    label: "qday showing C1 decrypted"
+    caption: "A modelled quantum oracle breaks the harvested classical session."
+  - do: wait_sim_s
+    seconds: 4
+    label: "qday dwell"
+  - do: set_suite
+    suite: P2
+    label: "switch to P2"
+    caption: "Live switch to post-quantum: note the larger handshake packets."
+  - do: wait_sim_s
+    seconds: 4
+    label: "pq settle"
+  - do: qday
+    label: "qday showing P2 sealed"
+    caption: "Same attacker, same oracle: the PQ session stays sealed."
+  - do: attack_stop
+    kind: passive
+    label: "harvest off"
+  - do: attack_start
+    kind: replay
+    label: "replay attack"
+    caption: "Replayed frames hit the anti-replay window and are rejected."
+  - do: wait_sim_s
+    seconds: 5
+    label: "replay dwell"
+  - do: attack_stop
+    kind: replay
+    label: "replay off"
+  - do: attack_start
+    kind: tamper
+    label: "tamper attack"
+    caption: "Bit-flips in transit fail AEAD verification — for real."
+  - do: wait_sim_s
+    seconds: 5
+    label: "tamper dwell"
+  - do: attack_stop
+    kind: tamper
+    label: "tamper off"
+  - do: attack_start
+    kind: dos
+    rate_pps: 24
+    label: "dos attack"
+    caption: "Sustained flood. The detector scores what the satellite sees."
+  - do: wait_for_fsm
+    state: SUSPECT
+    timeout_s: 30
+    label: "alert"
+    caption: "Detector crosses the suspect threshold."
+  - do: wait_for_fsm
+    state: COMPROMISED
+    timeout_s: 30
+    label: "alert"
+    caption: "Compromise declared — autonomous recovery engages."
+  - do: wait_for_fsm
+    state: SAFE_MODE
+    timeout_s: 30
+    label: "isolate+zeroize"
+    caption: "Isolated to the backup channel; keys zeroized."
+  - do: wait_for_fsm
+    state: REKEY
+    timeout_s: 60
+    label: "SOS→ACK→rekey"
+    caption: "SOS acknowledged by ground — rekey handshake in progress."
+  - do: wait_for_fsm
+    state: NORMAL
+    timeout_s: 60
+    label: "resume"
+    caption: "Recovered autonomously. Evidence is ready."
+  - do: wait_sim_s
+    seconds: 3
+    label: "evidence"
+    caption: "Benchmarks and standards conformance on the Evidence page."

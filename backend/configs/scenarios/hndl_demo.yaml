@@ -1,0 +1,37 @@
+# hndl_demo — harvest-now-decrypt-later story: C1 vs P2 under one oracle.
+name: hndl_demo
+description: "harvest + Q-Day: C1 decrypted vs P2 sealed (modelled escrow oracle)"
+seed: 7
+suite: C1
+profile: B
+link: link_100kbps_leo
+steps:
+  - do: caption
+    caption: "Harvest: recording classical traffic."
+    seconds: 3
+    label: "harvest C1"
+  - do: attack_start
+    kind: passive
+    label: "harvest C1"
+  - do: wait_sim_s
+    seconds: 6
+    label: "harvest C1"
+  - do: qday
+    label: "qday C1"
+    caption: "Q-Day: the classical session is readable (modelled oracle)."
+  - do: wait_sim_s
+    seconds: 3
+    label: "qday dwell"
+  - do: set_suite
+    suite: P2
+    label: "switch to P2"
+    caption: "Switching live to post-quantum."
+  - do: wait_sim_s
+    seconds: 5
+    label: "harvest P2"
+  - do: qday
+    label: "qday P2"
+    caption: "Same oracle: the PQ session stays sealed."
+  - do: attack_stop
+    kind: passive
+    label: "harvest off"

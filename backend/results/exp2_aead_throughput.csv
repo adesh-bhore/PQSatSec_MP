@@ -1,0 +1,5 @@
+payload_b,n,seal_mbps,open_mbps,provenance
+64,400,482.61,389.697,measured
+256,400,1979.873,1599.394,measured
+1024,400,5699.893,5378.699,measured
+1400,400,6325.745,7286.828,measured

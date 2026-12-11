@@ -1,0 +1,57 @@
+# PQ-SatSec cryptographic suites.
+# Handshake message sizes are real KEM/signature constants + 16B wire header.
+# allowed_runtime_switch lists suites a satellite may migrate to while in NORMAL.
+suites:
+  - id: C1
+    label: "Classical — X25519 + Ed25519 + AES-256-GCM"
+    klass: classical
+    kem: "X25519"
+    sig: "Ed25519"
+    aead: "AES-256-GCM"
+    kdf: "HKDF-SHA256"
+    provenance: "RFC 7748 / RFC 8032; header estimate 16B"
+    ram_kib: 12
+    allowed_runtime_switch: [P2, H1]
+    components:
+      - {name: "X25519", role: kem, standard: "RFC 7748"}
+      - {name: "Ed25519", role: sig, standard: "RFC 8032"}
+  - id: P2
+    label: "Post-Quantum — ML-KEM-768 + ML-DSA-65 + AES-256-GCM"
+    klass: pq
+    kem: "ML-KEM-768"
+    sig: "ML-DSA-65"
+    aead: "AES-256-GCM"
+    kdf: "HKDF-SHA256"
+    provenance: "FIPS 203 / FIPS 204 sizes; header estimate 16B"
+    ram_kib: 48
+    allowed_runtime_switch: [C1, H1]
+    components:
+      - {name: "ML-KEM-768", role: kem, standard: "FIPS 203"}
+      - {name: "ML-DSA-65", role: sig, standard: "FIPS 204"}
+  - id: H1
+    label: "Hybrid — X25519 + ML-KEM-768 + ML-DSA-65"
+    klass: hybrid
+    kem: "X25519+ML-KEM-768"
+    sig: "ML-DSA-65"
+    aead: "AES-256-GCM"
+    kdf: "HKDF-SHA256"
+    provenance: "hybrid KEM: concatenated X25519 || ML-KEM-768; header estimate 16B"
+    ram_kib: 56
+    allowed_runtime_switch: [C1, P2]
+    components:
+      - {name: "X25519", role: kem, standard: "RFC 7748"}
+      - {name: "ML-KEM-768", role: kem, standard: "FIPS 203"}
+      - {name: "ML-DSA-65", role: sig, standard: "FIPS 204"}
+  - id: P3
+    label: "Post-Quantum (high) — ML-KEM-1024 + ML-DSA-87"
+    klass: pq
+    kem: "ML-KEM-1024"
+    sig: "ML-DSA-87"
+    aead: "AES-256-GCM"
+    kdf: "HKDF-SHA256"
+    provenance: "FIPS 203 / FIPS 204 sizes; header estimate 16B"
+    ram_kib: 80
+    allowed_runtime_switch: [P2, H1]
+    components:
+      - {name: "ML-KEM-1024", role: kem, standard: "FIPS 203"}
+      - {name: "ML-DSA-87", role: sig, standard: "FIPS 204"}

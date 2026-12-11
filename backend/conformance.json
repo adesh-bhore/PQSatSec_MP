@@ -1,0 +1,442 @@
+{
+  "generated_at": "2026-12-08T17:33:29Z",
+  "versions": {
+    "python": "3.13.18",
+    "cryptography": "51.0.1",
+    "liboqs": "not installed (pyca/cryptography OpenSSL backend used instead)",
+    "platform": "Linux-6.1.190+-x86_64-with-glibc2.41"
+  },
+  "summary": {
+    "pass": 17,
+    "fail": 0,
+    "skipped": 10,
+    "error": 0
+  },
+  "checks": [
+    {
+      "id": "sizes.ML-KEM-512",
+      "title": "ML-KEM-512 key/ct/ss sizes",
+      "standard": "FIPS 203 Table 3",
+      "expected": {
+        "pk": 800,
+        "ct": 768,
+        "ss": 32
+      },
+      "actual": {
+        "pk": 800,
+        "ct": 768,
+        "ss": 32
+      },
+      "status": "pass",
+      "evidence": "FIPS 203 Table 3 constants verified in code table",
+      "category": "Sizes"
+    },
+    {
+      "id": "sizes.ML-KEM-512.measured",
+      "title": "ML-KEM-512 measured sizes",
+      "standard": "FIPS 203 Table 3",
+      "expected": {
+        "pk": 800,
+        "ct": 768,
+        "ss": 32
+      },
+      "actual": null,
+      "status": "skipped",
+      "evidence": "ML-KEM-512 primitive not exposed by linked OpenSSL build",
+      "category": "Sizes"
+    },
+    {
+      "id": "sizes.ML-KEM-768",
+      "title": "ML-KEM-768 measured key/ct/ss sizes",
+      "standard": "FIPS 203 Table 3",
+      "expected": {
+        "pk": 1184,
+        "ct": 1088,
+        "ss": 32
+      },
+      "actual": {
+        "pk": 1184,
+        "ct": 1088,
+        "ss": 32
+      },
+      "status": "pass",
+      "evidence": "measured via pyca/cryptography ML-KEM",
+      "category": "Sizes"
+    },
+    {
+      "id": "sizes.ML-KEM-1024",
+      "title": "ML-KEM-1024 measured key/ct/ss sizes",
+      "standard": "FIPS 203 Table 3",
+      "expected": {
+        "pk": 1568,
+        "ct": 1568,
+        "ss": 32
+      },
+      "actual": {
+        "pk": 1568,
+        "ct": 1568,
+        "ss": 32
+      },
+      "status": "pass",
+      "evidence": "measured via pyca/cryptography ML-KEM",
+      "category": "Sizes"
+    },
+    {
+      "id": "sizes.ML-DSA-44",
+      "title": "ML-DSA-44 measured pk/sig sizes",
+      "standard": "FIPS 204 Table 2",
+      "expected": {
+        "pk": 1312,
+        "sig": 2420
+      },
+      "actual": {
+        "pk": 1312,
+        "sig": 2420
+      },
+      "status": "pass",
+      "evidence": "measured via pyca/cryptography ML-DSA",
+      "category": "Sizes"
+    },
+    {
+      "id": "sizes.ML-DSA-65",
+      "title": "ML-DSA-65 measured pk/sig sizes",
+      "standard": "FIPS 204 Table 2",
+      "expected": {
+        "pk": 1952,
+        "sig": 3309
+      },
+      "actual": {
+        "pk": 1952,
+        "sig": 3309
+      },
+      "status": "pass",
+      "evidence": "measured via pyca/cryptography ML-DSA",
+      "category": "Sizes"
+    },
+    {
+      "id": "sizes.ML-DSA-87",
+      "title": "ML-DSA-87 measured pk/sig sizes",
+      "standard": "FIPS 204 Table 2",
+      "expected": {
+        "pk": 2592,
+        "sig": 4627
+      },
+      "actual": {
+        "pk": 2592,
+        "sig": 4627
+      },
+      "status": "pass",
+      "evidence": "measured via pyca/cryptography ML-DSA",
+      "category": "Sizes"
+    },
+    {
+      "id": "sizes.X25519",
+      "title": "X25519 pk/ss sizes",
+      "standard": "RFC 7748",
+      "expected": {
+        "pk": 32,
+        "ct": 32
+      },
+      "actual": {
+        "pk": 32,
+        "ct": 32
+      },
+      "status": "pass",
+      "evidence": "measured via pyca/cryptography",
+      "category": "Sizes"
+    },
+    {
+      "id": "sizes.Ed25519",
+      "title": "Ed25519 pk/sig sizes",
+      "standard": "RFC 8032",
+      "expected": {
+        "pk": 32,
+        "sig": 64
+      },
+      "actual": {
+        "pk": 32,
+        "sig": 64
+      },
+      "status": "pass",
+      "evidence": "measured via pyca/cryptography",
+      "category": "Sizes"
+    },
+    {
+      "id": "kat.ML-KEM-512",
+      "title": "Known-answer tests \u2014 ML-KEM-512",
+      "standard": "NIST CAVP / RFC vectors",
+      "expected": {
+        "status": "vectors executed"
+      },
+      "actual": {
+        "passed": 0,
+        "total": 0
+      },
+      "status": "skipped",
+      "evidence": "KAT vectors not found (backend/kats/) \u2014 drop official vectors to enable",
+      "category": "KAT"
+    },
+    {
+      "id": "kat.ML-KEM-768",
+      "title": "Known-answer tests \u2014 ML-KEM-768",
+      "standard": "NIST CAVP / RFC vectors",
+      "expected": {
+        "status": "vectors executed"
+      },
+      "actual": {
+        "passed": 0,
+        "total": 0
+      },
+      "status": "skipped",
+      "evidence": "KAT vectors not found (backend/kats/) \u2014 drop official vectors to enable",
+      "category": "KAT"
+    },
+    {
+      "id": "kat.ML-KEM-1024",
+      "title": "Known-answer tests \u2014 ML-KEM-1024",
+      "standard": "NIST CAVP / RFC vectors",
+      "expected": {
+        "status": "vectors executed"
+      },
+      "actual": {
+        "passed": 0,
+        "total": 0
+      },
+      "status": "skipped",
+      "evidence": "KAT vectors not found (backend/kats/) \u2014 drop official vectors to enable",
+      "category": "KAT"
+    },
+    {
+      "id": "kat.ML-DSA-44",
+      "title": "Known-answer tests \u2014 ML-DSA-44",
+      "standard": "NIST CAVP / RFC vectors",
+      "expected": {
+        "status": "vectors executed"
+      },
+      "actual": {
+        "passed": 0,
+        "total": 0
+      },
+      "status": "skipped",
+      "evidence": "KAT vectors not found (backend/kats/) \u2014 drop official vectors to enable",
+      "category": "KAT"
+    },
+    {
+      "id": "kat.ML-DSA-65",
+      "title": "Known-answer tests \u2014 ML-DSA-65",
+      "standard": "NIST CAVP / RFC vectors",
+      "expected": {
+        "status": "vectors executed"
+      },
+      "actual": {
+        "passed": 0,
+        "total": 0
+      },
+      "status": "skipped",
+      "evidence": "KAT vectors not found (backend/kats/) \u2014 drop official vectors to enable",
+      "category": "KAT"
+    },
+    {
+      "id": "kat.ML-DSA-87",
+      "title": "Known-answer tests \u2014 ML-DSA-87",
+      "standard": "NIST CAVP / RFC vectors",
+      "expected": {
+        "status": "vectors executed"
+      },
+      "actual": {
+        "passed": 0,
+        "total": 0
+      },
+      "status": "skipped",
+      "evidence": "KAT vectors not found (backend/kats/) \u2014 drop official vectors to enable",
+      "category": "KAT"
+    },
+    {
+      "id": "kat.X25519",
+      "title": "Known-answer tests \u2014 X25519",
+      "standard": "NIST CAVP / RFC vectors",
+      "expected": {
+        "status": "vectors executed"
+      },
+      "actual": {
+        "passed": 0,
+        "total": 0
+      },
+      "status": "skipped",
+      "evidence": "KAT vectors not found (backend/kats/) \u2014 drop official vectors to enable",
+      "category": "KAT"
+    },
+    {
+      "id": "kat.Ed25519",
+      "title": "Known-answer tests \u2014 Ed25519",
+      "standard": "NIST CAVP / RFC vectors",
+      "expected": {
+        "status": "vectors executed"
+      },
+      "actual": {
+        "passed": 0,
+        "total": 0
+      },
+      "status": "skipped",
+      "evidence": "KAT vectors not found (backend/kats/) \u2014 drop official vectors to enable",
+      "category": "KAT"
+    },
+    {
+      "id": "kat.AES-256-GCM",
+      "title": "Known-answer tests \u2014 AES-256-GCM",
+      "standard": "NIST CAVP / RFC vectors",
+      "expected": {
+        "status": "vectors executed"
+      },
+      "actual": {
+        "passed": 0,
+        "total": 0
+      },
+      "status": "skipped",
+      "evidence": "KAT vectors not found (backend/kats/) \u2014 drop official vectors to enable",
+      "category": "KAT"
+    },
+    {
+      "id": "aead.nonce_scheme",
+      "title": "AES-256-GCM nonce = 4B dir || 8B counter, no repeats over 10k frames",
+      "standard": "NIST SP 800-38D",
+      "expected": {
+        "nonce_len": 12,
+        "unique_pairs": 10000,
+        "scheme": "4B direction || 8B counter"
+      },
+      "actual": {
+        "nonce_len": 12,
+        "unique_pairs": 10000,
+        "scheme": "4B direction || 8B counter"
+      },
+      "status": "pass",
+      "evidence": "construction + uniqueness exercised over 10,000 (key,nonce) pairs",
+      "category": "AEAD"
+    },
+    {
+      "id": "kdf.hkdf_sha256",
+      "title": "HKDF-SHA256 labelled key-schedule separation",
+      "standard": "RFC 5869",
+      "expected": {
+        "labels_distinct": true,
+        "derivation_stable": true
+      },
+      "actual": {
+        "labels_distinct": true,
+        "derivation_stable": true
+      },
+      "status": "pass",
+      "evidence": "distinct info labels yield distinct keys; derivation is stable",
+      "category": "KDF"
+    },
+    {
+      "id": "protocol.replay_window",
+      "title": "replay window rejects duplicates and too-old frames",
+      "standard": "protocol policy (Req 7.11)",
+      "expected": {
+        "accepts_fresh": true,
+        "rejects_duplicate": true,
+        "rejects_too_old": true
+      },
+      "actual": {
+        "accepts_fresh": true,
+        "rejects_duplicate": true,
+        "rejects_too_old": true
+      },
+      "status": "pass",
+      "evidence": "real FrameCipher replay window",
+      "category": "Protocol"
+    },
+    {
+      "id": "protocol.tamper_regions",
+      "title": "tampering of every header/body byte region is rejected",
+      "standard": "AES-256-GCM AEAD (SP 800-38D)",
+      "expected": {
+        "all_regions_rejected": true
+      },
+      "actual": {
+        "all_regions_rejected": true,
+        "regions_probed": 57,
+        "rejected": 57
+      },
+      "status": "pass",
+      "evidence": "each byte of a sealed frame flipped; AEAD must fail",
+      "category": "Protocol"
+    },
+    {
+      "id": "protocol.mitm_reject",
+      "title": "MITM handshake attempts are rejected (transcript signed end-to-end)",
+      "standard": "FIPS 204 ML-DSA / RFC 8032",
+      "expected": {
+        "legit_verifies": true,
+        "tampered_transcript_rejected": true,
+        "downgrade_rejected": true
+      },
+      "actual": {
+        "legit_verifies": true,
+        "tampered_transcript_rejected": true,
+        "downgrade_rejected": true
+      },
+      "status": "pass",
+      "evidence": "real ML-DSA-65 signature over transcript incl. offered lists; edits break verification",
+      "category": "Protocol"
+    },
+    {
+      "id": "protocol.rekey_margin",
+      "title": "rekey triggers before counter overflow",
+      "standard": "SP 800-38D counter policy",
+      "expected": {
+        "margin": true
+      },
+      "actual": {
+        "rekey_at": 65536,
+        "counter_ceiling": 18446744073709551615,
+        "margin": true
+      },
+      "status": "pass",
+      "evidence": "policy constant REKEY_AT << 2^64-1",
+      "category": "Protocol"
+    },
+    {
+      "id": "hygiene.constant_time",
+      "title": "secret/MAC comparisons use constant-time compare",
+      "standard": "Req 7.16",
+      "expected": {
+        "uses_compare_digest": true
+      },
+      "actual": {
+        "uses_compare_digest": true
+      },
+      "status": "pass",
+      "evidence": "implementation inspection (hmac.compare_digest)",
+      "category": "Hygiene"
+    },
+    {
+      "id": "hygiene.zeroize",
+      "title": "key material zeroization",
+      "standard": "best-effort (volatile memory)",
+      "expected": {
+        "all_zero": true,
+        "verified": true
+      },
+      "actual": {
+        "all_zero": true,
+        "verified": true
+      },
+      "status": "pass",
+      "evidence": "labelled BEST-EFFORT (Req 7.17)",
+      "category": "Hygiene"
+    },
+    {
+      "id": "repro.event_hash",
+      "title": "same seed -> identical event sequence hash",
+      "standard": "Req 43",
+      "expected": "hash equal",
+      "actual": "hash equal",
+      "status": "pass",
+      "evidence": "two 12s runs, seed 42, hashed over (seq,t_sim,source,type,data)",
+      "category": "Reproducibility"
+    }
+  ]
+}

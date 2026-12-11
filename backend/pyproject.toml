@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pqsatsec"
+version = "0.1.0"
+description = "PQ-SatSec: post-quantum satellite security simulation backend"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.110",
+  "uvicorn[standard]>=0.29",
+  "pydantic>=2.6",
+  "pyyaml>=6.0",
+  "cryptography>=51",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "httpx>=0.27", "websockets>=12"]
+
+[project.scripts]
+pqsatsec = "pqsatsec.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

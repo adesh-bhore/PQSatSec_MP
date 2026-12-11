@@ -1,0 +1,5 @@
+suite,kem,sig,M1_b,M2_b,M3_b,total_b,provenance
+C1,X25519,Ed25519,58,112,40,210,spec-constants+16B-header
+P2,ML-KEM-768,ML-DSA-65,1210,4413,40,5663,spec-constants+16B-header
+H1,X25519+ML-KEM-768,ML-DSA-65,1242,4445,40,5727,spec-constants+16B-header
+P3,ML-KEM-1024,ML-DSA-87,1594,6211,40,7845,spec-constants+16B-header

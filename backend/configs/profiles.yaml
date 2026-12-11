@@ -1,0 +1,18 @@
+# Satellite hardware profiles. Labels are compute class + RAM (INV-10:
+# never LEO/MEO/GEO — those are orbits, not hardware).
+profiles:
+  - id: A
+    class: high
+    ram_kib: 512
+    cpu_mhz: 400
+    label: "A · High compute · 512 KiB RAM"
+  - id: B
+    class: medium
+    ram_kib: 192
+    cpu_mhz: 160
+    label: "B · Medium compute · 192 KiB RAM"
+  - id: C
+    class: constrained
+    ram_kib: 64
+    cpu_mhz: 48
+    label: "C · Constrained · 64 KiB RAM"

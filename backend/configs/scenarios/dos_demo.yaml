@@ -1,0 +1,39 @@
+# dos_demo — sustained flood until the detector trips and recovery completes.
+name: dos_demo
+description: "sustained flood → detector → auto-recovery"
+seed: 11
+suite: P2
+profile: B
+link: link_100kbps_leo
+steps:
+  - do: caption
+    caption: "Sustained flood against the satellite."
+    seconds: 2
+    label: "flood"
+  - do: attack_start
+    kind: dos
+    rate_pps: 28
+    label: "flood"
+  - do: wait_for_fsm
+    state: SUSPECT
+    timeout_s: 30
+    label: "alert"
+  - do: wait_for_fsm
+    state: COMPROMISED
+    timeout_s: 30
+    label: "alert"
+    caption: "Compromise declared — autonomous recovery engages."
+  - do: wait_for_fsm
+    state: SAFE_MODE
+    timeout_s: 30
+    label: "isolate"
+  - do: wait_for_fsm
+    state: REKEY
+    timeout_s: 60
+    label: "rekey"
+    caption: "SOS → ACK → rekey."
+  - do: wait_for_fsm
+    state: NORMAL
+    timeout_s: 60
+    label: "resume"
+    caption: "Recovered autonomously."
